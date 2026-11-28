@@ -1513,9 +1513,36 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // =========================================================================
+  //  MODO SOLO FONDO (Clic en "MiniJammer XXL" en el footer)
+  // =========================================================================
+  const footerBgTrigger = document.getElementById('footer-bg-trigger');
+  let savedBgScrollY = 0;
+
+  const exitBgOnlyMode = () => {
+    if (!document.body.classList.contains('bg-only-mode')) return;
+    document.body.classList.remove('bg-only-mode');
+    window.scrollTo(0, savedBgScrollY);
+  };
+
+  if (footerBgTrigger) {
+    footerBgTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      savedBgScrollY = window.scrollY;
+      document.body.classList.add('bg-only-mode');
+    });
+  }
+
+  document.addEventListener('click', () => {
+    if (document.body.classList.contains('bg-only-mode')) {
+      exitBgOnlyMode();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('bg-only-mode')) {
+      exitBgOnlyMode();
+    }
+  });
 });
-
-
-
-
-
