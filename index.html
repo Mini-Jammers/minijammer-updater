@@ -106,7 +106,7 @@
             </div>
             <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
               <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="version-tag">v2.1</span>
+                <span class="version-tag">v2.1.16</span>
                 <button class="history-icon-btn glow-cyan-dim" data-changelog="modal-historial-maestro"
                   title="Historial de versiones">
                   🕒
@@ -114,7 +114,7 @@
               </div>
               <span
                 style="font-size: 0.7rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">Actualizado:
-                20/11/2026</span>
+                09/12/2026</span>
               <button class="changelog-btn glow-cyan-dim" data-changelog="modal-maestro">
                 📋 Novedades
               </button>
@@ -173,7 +173,7 @@
           </div>
 
           <div class="action-area" style="margin-top: 20px; text-align: center;">
-            <a href="MINIJAMMER_UPDATE.BIN?v=2.1.15" download="MINIJAMMER_UPDATE.BIN" class="btn btn-primary glow-cyan"
+            <a href="MINIJAMMER_UPDATE.BIN?v=2.1.16" download="MINIJAMMER_UPDATE.BIN" class="btn btn-primary glow-cyan"
               style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; font-size: 1rem; border-radius: 8px;">
               <span class="btn-icon" style="font-size: 1.3rem;">⬇️</span>
               <span class="btn-text">Descargar MINIJAMMER_UPDATE.BIN (2.52 MB)</span>
@@ -227,7 +227,7 @@
           </div>
 
           <div class="action-area" style="margin-top: 20px;">
-            <esp-web-install-button manifest="manifest_maestro.json?v=2.1.15">
+            <esp-web-install-button manifest="manifest_maestro.json?v=2.1.16">
               <button slot="activate" class="btn btn-primary glow-cyan">
                 <span class="btn-icon">⚡</span>
                 <span class="btn-text">Instalar Firmware</span>
@@ -289,7 +289,7 @@
             </div>
             <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
               <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="version-tag">v2.1</span>
+                <span class="version-tag">v2.1.16</span>
                 <button class="history-icon-btn glow-cyan-dim" data-changelog="modal-historial-maestro"
                   title="Historial de versiones">
                   🕒
@@ -297,7 +297,7 @@
               </div>
               <span
                 style="font-size: 0.7rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">Actualizado:
-                20/11/2026</span>
+                09/12/2026</span>
               <button class="changelog-btn glow-cyan-dim" data-changelog="modal-maestro">
                 📋 Novedades
               </button>
@@ -333,7 +333,7 @@
           </div>
 
           <div class="action-area">
-            <esp-web-install-button manifest="manifest_maestro.json?v=2.1.15">
+            <esp-web-install-button manifest="manifest_maestro.json?v=2.1.16">
               <button slot="activate" class="btn btn-primary glow-cyan">
                 <span class="btn-icon">⚡</span>
                 <span class="btn-text">Instalar Firmware Maestro</span>
@@ -2788,11 +2788,83 @@
   <div id="modal-maestro" class="modal-overlay">
     <div class="modal-content glass-card">
       <div class="modal-header">
-        <h2>Cambios en Placa Maestra v2.1</h2>
+        <h2>Cambios en Placa Maestra v2.1.16</h2>
         <button class="modal-close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="changelog-section">
+          <h3>🎹 Secuenciador Independiente, Acordes, Strum y Nudge por Pad</h3>
+          <ul>
+            <li><strong>Longitudes Independientes por Pista (Cero Cortes):</strong> Reloj continuo sin reinicios
+              prematuros a mitad de ciclo; cada pista recorre libremente su cantidad exacta de páginas o polirritmia sin
+              duplicar ni cortar patrones de otras pistas, las pistas vacías se ignoran en la escena maestra y las
+              transiciones de Escena / Song Mode se alinean limpiamente al paso 1.
+            </li>
+            <li><strong>Micro-Timing / Nudge Independiente por Pad y Nota:</strong> Ajuste de desplazamiento rítmico por
+              pad y paso con corrección de doble disparo fantasma en <code>Live Rec</code>.
+            </li>
+            <li><strong>Acordes y Strum Secuenciables por Paso:</strong> Secuenciación completa de acordes con paridad en
+              LEDs/UI y rasgueo (<code>Strum</code>) configurable por paso y guardado por proyecto <code>.JAM</code>
+              (<code>10–200 ms</code>, modos <code>DOWN / UP / ALT</code> en Sintetizadores y pistas MIDI), además de
+              recorte inteligente en <code>Live Rec</code> para registrar solo las notas que realmente sonaron al soltar
+              temprano.
+            </li>
+            <li><strong>Estabilidad de Edición y Punch-In FX:</strong> Corrección de etiqueta en <code>Step Rec → Edit
+                Page</code> para pistas de Sampler y liberación limpia de <code>Pads Punch-In FX</code> al cambiar de
+              contexto o soltar SHIFT.
+            </li>
+          </ul>
+        </div>
+
+        <div class="changelog-section" style="margin-top: 18px;">
+          <h3>🎛️ Efectos Globales y Sensores en Modo Player y Monitoreo</h3>
+          <ul>
+            <li><strong>Audio MicroSD con Cadena Completa de FX (<code>DJ / FX</code>):</strong> Al desactivar
+              <code>HI-FI DIRECT</code> en el reproductor SD, la reproducción entra a toda la cadena de efectos globales
+              manteniendo limpia la preescucha del navegador de archivos (post-FX) e intacto el audio <em>bit-exact</em>
+              en <code>HI-FI DIRECT</code>.
+            </li>
+            <li><strong>Sensores Habilitados en Modo Player (<code>DJ / FX</code>):</strong> Láser, Giroscopio,
+              Touchstrip, <code>Enc 3</code> y Joystick activos directamente sobre el reproductor (<code>Joystick Y</code>
+              libre para FX mientras <code>Joystick X</code> conserva el scrub en SD; ambos ejes libres en
+              <code>LINE IN</code>) sin bloqueo por la matriz de modulación del sinte.
+            </li>
+            <li><strong><code>HP FILTER</code> y <code>TAPE STOP</code> Universales:</strong> Nuevo filtro pasa-altos
+              global independiente (barrido musical <code>40 Hz – 3 kHz</code>) y motor <code>TAPE STOP</code> sobre el
+              búfer maestro para frenar toda la mezcla en vivo (SD, <code>LINE IN</code>, USB, micrófono, sintes y
+              sampler).
+            </li>
+            <li><strong>Modo <code>DJ / FX</code> en <code>LINE IN</code> del Player:</strong> Pulsa
+              <code>Clic Enc 3</code> (o <code>SHIFT + COPY</code>) dentro de <code>LINE IN</code> para alternar entre
+              <code>HI-FI DIRECT</code> (24-bit 48/96 kHz puro) y <code>DJ / FX</code> (44.1 kHz con todos los sensores y
+              efectos globales).
+            </li>
+          </ul>
+        </div>
+
+        <div class="changelog-section" style="margin-top: 18px;">
+          <h3>💿 Player Hi-Fi, WAV 24/32-bit, Touchstrip y Actualizaciones</h3>
+          <ul>
+            <li><strong>Bocina Limpia en <code>HI-FI DIRECT</code> 24-bit / 96 kHz:</strong> Resincronización I2S de
+              bocina y limitador musical exclusivo para el altavoz interno en pistas Hi-Res, manteniendo la salida de
+              audífonos completamente <em>bit-exact</em>.
+            </li>
+            <li><strong>Marcadores A-B y Extracción <code>CHOP</code> Reparados:</strong> Reseteo rápido de marcadores con
+              <code>Clic sostenido en Enc 1</code> y extracción <code>CHOP</code> compatible con WAV 8/16/24/32-bit PCM
+              y Float (mono y estéreo) en modo <code>DJ / FX</code>.
+            </li>
+            <li><strong>Soporte Universal WAV 24/32-bit en Sampler:</strong> Carga íntegra de samples y slices
+              <code>.WAV</code> en 24-bit / 32-bit PCM y Float con alineación RIFF segura.
+            </li>
+            <li><strong>Touchstrip, Audio Micrófono, USB DAC y OTA MicroSD:</strong> Autocalibración adaptativa de la
+              Touchstrip a 100 Hz, mejora de sincronización I2S en micrófono interno, fix de enumeración en
+              <code>USB DAC</code> puro y soporte en actualizaciones MicroSD tanto para <code>MINIJAMMER_UPDATE.BIN</code>
+              como para paquetes <code>MINIJAMMERXXL_UPDATE_V*.BIN</code> (con downgrade).
+            </li>
+          </ul>
+        </div>
+
+        <div class="changelog-section" style="margin-top: 18px;">
           <h3>🎧 Interfaz de Audio Digital USB Bidireccional</h3>
           <ul>
             <li><strong>Audio USB Estéreo (44.1 kHz / 16-bit):</strong> Conexión plug &amp; play con PC, Mac o
@@ -3054,9 +3126,91 @@
       </div>
       <div class="modal-body">
 
-        <!-- Versión 2.1 -->
+        <!-- Versión 2.1.16 -->
         <details class="faq-item" open
           style="border-color: rgba(0, 229, 255, 0.35); background: rgba(0, 229, 255, 0.03);">
+          <summary style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+            <span><strong style="color: var(--cyan);">v2.1.16</strong> — Secuenciador Independiente, Strum, Nudge por Pad,
+              FX en Player &amp; Fixes Hi-Fi</span>
+            <span
+              style="font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">09/12/2026</span>
+          </summary>
+          <div class="changelog-section" style="margin-top: 14px;">
+            <h3>🎹 Secuenciador Independiente, Acordes, Strum y Nudge por Pad</h3>
+            <ul>
+              <li><strong>Longitudes Independientes por Pista (Cero Cortes):</strong> Reloj continuo sin reinicios
+                prematuros a mitad de ciclo; cada pista recorre libremente su cantidad exacta de páginas o polirritmia
+                sin duplicar ni cortar patrones de otras pistas, las pistas vacías se ignoran en la escena maestra y las
+                transiciones de Escena / Song Mode se alinean limpiamente al paso 1.
+              </li>
+              <li><strong>Micro-Timing / Nudge Independiente por Pad y Nota:</strong> Ajuste de desplazamiento rítmico
+                por pad y paso con corrección de doble disparo fantasma en <code>Live Rec</code>.
+              </li>
+              <li><strong>Acordes y Strum Secuenciables por Paso:</strong> Secuenciación completa de acordes con paridad
+                en LEDs/UI y rasgueo (<code>Strum</code>) configurable por paso y guardado por proyecto
+                <code>.JAM</code> (<code>10–200 ms</code>, modos <code>DOWN / UP / ALT</code> en Sintetizadores y pistas
+                MIDI), además de recorte inteligente en <code>Live Rec</code> para registrar solo las notas que realmente
+                sonaron al soltar temprano.
+              </li>
+              <li><strong>Estabilidad de Edición y Punch-In FX:</strong> Corrección de etiqueta en <code>Step Rec → Edit
+                  Page</code> para pistas de Sampler y liberación limpia de <code>Pads Punch-In FX</code> al cambiar de
+                contexto o soltar SHIFT.
+              </li>
+            </ul>
+          </div>
+
+          <div class="changelog-section" style="margin-top: 18px;">
+            <h3>🎛️ Efectos Globales y Sensores en Modo Player y Monitoreo</h3>
+            <ul>
+              <li><strong>Audio MicroSD con Cadena Completa de FX (<code>DJ / FX</code>):</strong> Al desactivar
+                <code>HI-FI DIRECT</code> en el reproductor SD, la reproducción entra a toda la cadena de efectos
+                globales manteniendo limpia la preescucha del navegador de archivos (post-FX) e intacto el audio
+                <em>bit-exact</em> en <code>HI-FI DIRECT</code>.
+              </li>
+              <li><strong>Sensores Habilitados en Modo Player (<code>DJ / FX</code>):</strong> Láser, Giroscopio,
+                Touchstrip, <code>Enc 3</code> y Joystick activos directamente sobre el reproductor
+                (<code>Joystick Y</code> libre para FX mientras <code>Joystick X</code> conserva el scrub en SD; ambos
+                ejes libres en <code>LINE IN</code>) sin bloqueo por la matriz de modulación del sinte.
+              </li>
+              <li><strong><code>HP FILTER</code> y <code>TAPE STOP</code> Universales:</strong> Nuevo filtro pasa-altos
+                global independiente (barrido musical <code>40 Hz – 3 kHz</code>) y motor <code>TAPE STOP</code> sobre
+                el búfer maestro para frenar toda la mezcla en vivo (SD, <code>LINE IN</code>, USB, micrófono, sintes y
+                sampler).
+              </li>
+              <li><strong>Modo <code>DJ / FX</code> en <code>LINE IN</code> del Player:</strong> Pulsa
+                <code>Clic Enc 3</code> (o <code>SHIFT + COPY</code>) dentro de <code>LINE IN</code> para alternar entre
+                <code>HI-FI DIRECT</code> (24-bit 48/96 kHz puro) y <code>DJ / FX</code> (44.1 kHz con todos los sensores
+                y efectos globales).
+              </li>
+            </ul>
+          </div>
+
+          <div class="changelog-section" style="margin-top: 18px;">
+            <h3>💿 Player Hi-Fi, WAV 24/32-bit, Touchstrip y Actualizaciones</h3>
+            <ul>
+              <li><strong>Bocina Limpia en <code>HI-FI DIRECT</code> 24-bit / 96 kHz:</strong> Resincronización I2S de
+                bocina y limitador musical exclusivo para el altavoz interno en pistas Hi-Res, manteniendo la salida de
+                audífonos completamente <em>bit-exact</em>.
+              </li>
+              <li><strong>Marcadores A-B y Extracción <code>CHOP</code> Reparados:</strong> Reseteo rápido de
+                marcadores con <code>Clic sostenido en Enc 1</code> y extracción <code>CHOP</code> compatible con WAV
+                8/16/24/32-bit PCM y Float (mono y estéreo) en modo <code>DJ / FX</code>.
+              </li>
+              <li><strong>Soporte Universal WAV 24/32-bit en Sampler:</strong> Carga íntegra de samples y slices
+                <code>.WAV</code> en 24-bit / 32-bit PCM y Float con alineación RIFF segura.
+              </li>
+              <li><strong>Touchstrip, Audio Micrófono, USB DAC y OTA MicroSD:</strong> Autocalibración adaptativa de la
+                Touchstrip a 100 Hz, mejora de sincronización I2S en micrófono interno, fix de enumeración en
+                <code>USB DAC</code> puro y soporte en actualizaciones MicroSD tanto para
+                <code>MINIJAMMER_UPDATE.BIN</code> como para paquetes <code>MINIJAMMERXXL_UPDATE_V*.BIN</code> (con
+                downgrade).
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Versión 2.1 -->
+        <details class="faq-item" style="margin-top: 8px;">
           <summary style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
             <span><strong style="color: var(--cyan);">v2.1</strong> — Audio USB, MIDI 2×4, Armonía, Punch-In FX 2.0,
               Walkie,
