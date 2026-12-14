@@ -173,10 +173,10 @@
           </div>
 
           <div class="action-area" style="margin-top: 20px; text-align: center;">
-            <a href="MINIJAMMER_UPDATE.BIN?v=2.2.0" download="MINIJAMMER_UPDATE.BIN" class="btn btn-primary glow-cyan"
+            <a href="MINIJAMMER_UPDATE.BIN?v=2.2-20261214" download="MINIJAMMER_UPDATE.BIN" class="btn btn-primary glow-cyan"
               style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; font-size: 1rem; border-radius: 8px;">
               <span class="btn-icon" style="font-size: 1.3rem;">⬇️</span>
-              <span class="btn-text">Descargar MINIJAMMER_UPDATE.BIN (2.52 MB)</span>
+              <span class="btn-text">Descargar MINIJAMMER_UPDATE.BIN (2.74 MB)</span>
             </a>
           </div>
 
@@ -227,7 +227,7 @@
           </div>
 
           <div class="action-area" style="margin-top: 20px;">
-            <esp-web-install-button manifest="manifest_maestro.json?v=2.2.0">
+            <esp-web-install-button manifest="manifest_maestro.json?v=2.2-20261214">
               <button slot="activate" class="btn btn-primary glow-cyan">
                 <span class="btn-icon">⚡</span>
                 <span class="btn-text">Instalar Firmware</span>
@@ -333,7 +333,7 @@
           </div>
 
           <div class="action-area">
-            <esp-web-install-button manifest="manifest_maestro.json?v=2.2.0">
+            <esp-web-install-button manifest="manifest_maestro.json?v=2.2-20261214">
               <button slot="activate" class="btn btn-primary glow-cyan">
                 <span class="btn-icon">⚡</span>
                 <span class="btn-text">Instalar Firmware Maestro</span>
@@ -2863,6 +2863,71 @@
             </li>
           </ul>
         </div>
+
+        <div class="changelog-section" style="margin-top: 18px;">
+          <h3>⚡ Optimización Integral de Audio, Entradas Simultáneas y Micrófono</h3>
+          <ul>
+            <li><strong>Motor de Audio Dual-Core Sin Clipping:</strong> Aislamiento del motor DSP en un núcleo dedicado,
+              optimización de caché/IRAM y carga en ráfaga de samples para reproducir mezclas densas multipista
+              (sintes, sampler, <code>SHIFT</code>, Sidechain y Compresor Master en <code>BOTH</code>) junto con todas
+              las fuentes de entrada monitoreadas a la vez sin distorsión ni cortes.
+            </li>
+            <li><strong>Fuentes de Entrada Unificadas y Mezcla Simultánea:</strong> Ahora puedes combinar y monitorear
+              simultáneamente entrada de línea TRS, Audio USB y micrófono integrado. El selector se simplifica a 7
+              fuentes ordenadas y sin redundancias (<code>LINE</code> unifica TRS + USB, <code>MIC</code>,
+              <code>ALL</code>, <code>RESA</code>, <code>R+LINE</code>, <code>R+MIC</code>, <code>R+ALL</code>) con
+              indicadores centrados y completos en la barra superior, sin popups intrusivos de fuente, monitoreo o
+              bocina.
+            </li>
+            <li><strong>Micrófono Integrado Limpio y Grabación de Sesión Reparada:</strong> Corrección definitiva de
+              sincronización en el micrófono integrado para eliminar el silbido metálico y la estática en todo momento, y
+              reparación de la grabadora de sesión Direct-to-SD (contador de tiempo y archivo WAV funcionales).
+            </li>
+          </ul>
+        </div>
+
+        <div class="changelog-section" style="margin-top: 18px;">
+          <h3>🎚️ Efectos, Sampler, Transporte y Radio FM</h3>
+          <ul>
+            <li><strong>Control Proporcional de <code>TAPE STOP</code> en Modo Ribbon:</strong> Al controlar
+              <code>TAPE STOP</code> con Touchstrip, Láser u otro sensor en modo Ribbon, el frenado se sostiene de
+              forma estable según la intensidad aplicada y solo llega a parada completa al alcanzar el 100%, sin afectar
+              el rendimiento.
+            </li>
+            <li><strong>Parámetros de Sound Design del Sampler Activos:</strong> Corrección en la aplicación de filtro
+              (<code>Cutoff</code>, <code>Resonancia</code>), envolvente/decay y demás parámetros de las 4 páginas del
+              Sampler sobre el audio en vivo.
+            </li>
+            <li><strong>Diferenciación Restaurada entre <code>STOP</code> y <code>PANIC STOP</code>:</strong> El
+              <code>STOP</code> simple detiene el secuenciador dejando concluir de forma natural los sonidos y colas
+              activas, mientras el doble clic (<code>PANIC STOP</code>) corta todo el audio al instante.
+            </li>
+            <li><strong>Sintonización Exacta en Radio FM:</strong> Corrección de la calibración de frecuencias para que
+              la estación reproducida coincida con la frecuencia real de tu región tanto en Modo Player como en el atajo
+              de Sampler.
+            </li>
+          </ul>
+        </div>
+
+        <div class="changelog-section" style="margin-top: 18px;">
+          <h3>🌐 Idioma Japonés y Mejoras de Interfaz y Navegación</h3>
+          <ul>
+            <li><strong>Nuevo Idioma Japonés y Etiqueta <code>Secuenciador</code>:</strong> Incorporación del idioma
+              <strong>Japonés</strong> seleccionable desde el Menú de Sistema (junto a Español e Inglés) y renombrado de
+              <code>Step Rec</code> a <code>Secuenciador</code> / <code>Sequencer</code>.
+            </li>
+            <li><strong>Tarjetas del Sintetizador con Veladura de Color (<code>SHIFT</code>):</strong> Al mantener
+              <code>SHIFT</code> para ajustar los parámetros secundarios (2 y 4), cada tarjeta muestra una veladura
+              translúcida de su propio color (sin borde resaltado), uniforme con el Modo Armonía.
+            </li>
+            <li><strong>Gestión Fluida de Jams, Carpetas Amplias y Menú Completo:</strong> Las ventanas de confirmación al
+              borrar o cargar Jams se abren sobre el propio menú (al eliminar un Jam permaneces en la lista; al cargar
+              uno se cierra hacia el nuevo Jam), el navegador de archivos admite carpetas con más de 100 sonidos, y las
+              pestañas <code>SENSORES</code>, <code>MASTER</code> y <code>UI</code> aprovechan todo el alto útil de la
+              pantalla.
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -2901,10 +2966,10 @@
         <details class="faq-item" open
           style="border-color: rgba(0, 229, 255, 0.35); background: rgba(0, 229, 255, 0.03);">
           <summary style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
-            <span><strong style="color: var(--cyan);">v2.2</strong> — Secuenciador Independiente, Strum, Nudge por Pad,
-              FX en Player &amp; Fixes Hi-Fi</span>
+            <span><strong style="color: var(--cyan);">v2.2</strong> — Secuenciador Independiente, FX en Player, Entradas
+              Unificadas, Idioma Japonés &amp; Optimización DSP Dual-Core</span>
             <span
-              style="font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">09/12/2026</span>
+              style="font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">14/12/2026</span>
           </summary>
           <div class="changelog-section" style="margin-top: 14px;">
             <h3>🎹 Secuenciador Independiente, Acordes, Strum y Nudge por Pad</h3>
@@ -2975,6 +3040,71 @@
                 <code>USB DAC</code> puro y soporte en actualizaciones MicroSD tanto para
                 <code>MINIJAMMER_UPDATE.BIN</code> como para paquetes <code>MINIJAMMERXXL_UPDATE_V*.BIN</code> (con
                 downgrade).
+              </li>
+            </ul>
+          </div>
+
+          <div class="changelog-section" style="margin-top: 18px;">
+            <h3>⚡ Optimización Integral de Audio, Entradas Simultáneas y Micrófono</h3>
+            <ul>
+              <li><strong>Motor de Audio Dual-Core Sin Clipping:</strong> Aislamiento del motor DSP en un núcleo dedicado,
+                optimización de caché/IRAM y carga en ráfaga de samples para reproducir mezclas densas multipista
+                (sintes, sampler, <code>SHIFT</code>, Sidechain y Compresor Master en <code>BOTH</code>) junto con todas
+                las fuentes de entrada monitoreadas a la vez sin distorsión ni cortes.
+              </li>
+              <li><strong>Fuentes de Entrada Unificadas y Mezcla Simultánea:</strong> Ahora puedes combinar y monitorear
+                simultáneamente entrada de línea TRS, Audio USB y micrófono integrado. El selector se simplifica a 7
+                fuentes ordenadas y sin redundancias (<code>LINE</code> unifica TRS + USB, <code>MIC</code>,
+                <code>ALL</code>, <code>RESA</code>, <code>R+LINE</code>, <code>R+MIC</code>, <code>R+ALL</code>) con
+                indicadores centrados y completos en la barra superior, sin popups intrusivos de fuente, monitoreo o
+                bocina.
+              </li>
+              <li><strong>Micrófono Integrado Limpio y Grabación de Sesión Reparada:</strong> Corrección definitiva de
+                sincronización en el micrófono integrado para eliminar el silbido metálico y la estática en todo momento,
+                y reparación de la grabadora de sesión Direct-to-SD (contador de tiempo y archivo WAV funcionales).
+              </li>
+            </ul>
+          </div>
+
+          <div class="changelog-section" style="margin-top: 18px;">
+            <h3>🎚️ Efectos, Sampler, Transporte y Radio FM</h3>
+            <ul>
+              <li><strong>Control Proporcional de <code>TAPE STOP</code> en Modo Ribbon:</strong> Al controlar
+                <code>TAPE STOP</code> con Touchstrip, Láser u otro sensor en modo Ribbon, el frenado se sostiene de
+                forma estable según la intensidad aplicada y solo llega a parada completa al alcanzar el 100%, sin
+                afectar el rendimiento.
+              </li>
+              <li><strong>Parámetros de Sound Design del Sampler Activos:</strong> Corrección en la aplicación de filtro
+                (<code>Cutoff</code>, <code>Resonancia</code>), envolvente/decay y demás parámetros de las 4 páginas del
+                Sampler sobre el audio en vivo.
+              </li>
+              <li><strong>Diferenciación Restaurada entre <code>STOP</code> y <code>PANIC STOP</code>:</strong> El
+                <code>STOP</code> simple detiene el secuenciador dejando concluir de forma natural los sonidos y colas
+                activas, mientras el doble clic (<code>PANIC STOP</code>) corta todo el audio al instante.
+              </li>
+              <li><strong>Sintonización Exacta en Radio FM:</strong> Corrección de la calibración de frecuencias para que
+                la estación reproducida coincida con la frecuencia real de tu región tanto en Modo Player como en el
+                atajo de Sampler.
+              </li>
+            </ul>
+          </div>
+
+          <div class="changelog-section" style="margin-top: 18px;">
+            <h3>🌐 Idioma Japonés y Mejoras de Interfaz y Navegación</h3>
+            <ul>
+              <li><strong>Nuevo Idioma Japonés y Etiqueta <code>Secuenciador</code>:</strong> Incorporación del idioma
+                <strong>Japonés</strong> seleccionable desde el Menú de Sistema (junto a Español e Inglés) y renombrado
+                de <code>Step Rec</code> a <code>Secuenciador</code> / <code>Sequencer</code>.
+              </li>
+              <li><strong>Tarjetas del Sintetizador con Veladura de Color (<code>SHIFT</code>):</strong> Al mantener
+                <code>SHIFT</code> para ajustar los parámetros secundarios (2 y 4), cada tarjeta muestra una veladura
+                translúcida de su propio color (sin borde resaltado), uniforme con el Modo Armonía.
+              </li>
+              <li><strong>Gestión Fluida de Jams, Carpetas Amplias y Menú Completo:</strong> Las ventanas de confirmación
+                al borrar o cargar Jams se abren sobre el propio menú (al eliminar un Jam permaneces en la lista; al
+                cargar uno se cierra hacia el nuevo Jam), el navegador de archivos admite carpetas con más de 100
+                sonidos, y las pestañas <code>SENSORES</code>, <code>MASTER</code> y <code>UI</code> aprovechan todo el
+                alto útil de la pantalla.
               </li>
             </ul>
           </div>
