@@ -106,7 +106,7 @@
             </div>
             <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
               <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="version-tag">v2.2</span>
+                <span class="version-tag">v2.3</span>
                 <button class="history-icon-btn glow-cyan-dim" data-changelog="modal-historial-maestro"
                   title="Historial de versiones">
                   🕒
@@ -114,7 +114,7 @@
               </div>
               <span
                 style="font-size: 0.7rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">Actualizado:
-                09/12/2026</span>
+                21/12/2026</span>
               <button class="changelog-btn glow-cyan-dim" data-changelog="modal-maestro">
                 📋 Novedades
               </button>
@@ -173,10 +173,10 @@
           </div>
 
           <div class="action-area" style="margin-top: 20px; text-align: center;">
-            <a href="MINIJAMMER_UPDATE.BIN?v=2.2-20261214d" download="MINIJAMMER_UPDATE.BIN" class="btn btn-primary glow-cyan"
+            <a href="MINIJAMMER_UPDATE.BIN?v=2.3-20261221" download="MINIJAMMER_UPDATE.BIN" class="btn btn-primary glow-cyan"
               style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; font-size: 1rem; border-radius: 8px;">
               <span class="btn-icon" style="font-size: 1.3rem;">⬇️</span>
-              <span class="btn-text">Descargar MINIJAMMER_UPDATE.BIN (2.74 MB)</span>
+              <span class="btn-text">Descargar MINIJAMMER_UPDATE.BIN (2.77 MB)</span>
             </a>
           </div>
 
@@ -227,7 +227,7 @@
           </div>
 
           <div class="action-area" style="margin-top: 20px;">
-            <esp-web-install-button manifest="manifest_maestro.json?v=2.2-20261214d">
+            <esp-web-install-button manifest="manifest_maestro.json?v=2.3-20261221">
               <button slot="activate" class="btn btn-primary glow-cyan">
                 <span class="btn-icon">⚡</span>
                 <span class="btn-text">Instalar Firmware</span>
@@ -289,7 +289,7 @@
             </div>
             <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
               <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="version-tag">v2.2</span>
+                <span class="version-tag">v2.3</span>
                 <button class="history-icon-btn glow-cyan-dim" data-changelog="modal-historial-maestro"
                   title="Historial de versiones">
                   🕒
@@ -297,7 +297,7 @@
               </div>
               <span
                 style="font-size: 0.7rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">Actualizado:
-                09/12/2026</span>
+                21/12/2026</span>
               <button class="changelog-btn glow-cyan-dim" data-changelog="modal-maestro">
                 📋 Novedades
               </button>
@@ -333,7 +333,7 @@
           </div>
 
           <div class="action-area">
-            <esp-web-install-button manifest="manifest_maestro.json?v=2.2-20261214d">
+            <esp-web-install-button manifest="manifest_maestro.json?v=2.3-20261221">
               <button slot="activate" class="btn btn-primary glow-cyan">
                 <span class="btn-icon">⚡</span>
                 <span class="btn-text">Instalar Firmware Maestro</span>
@@ -2788,143 +2788,61 @@
   <div id="modal-maestro" class="modal-overlay">
     <div class="modal-content glass-card">
       <div class="modal-header">
-        <h2>Cambios en Placa Maestra v2.2</h2>
+        <h2>Cambios en Placa Maestra v2.3</h2>
         <button class="modal-close">&times;</button>
       </div>
       <div class="modal-body">
         <div class="changelog-section">
-          <h3>🎹 Secuenciador Independiente, Acordes, Strum y Nudge por Pad</h3>
+          <h3>🧠 Pool Dinámico de Memoria Unificado</h3>
           <ul>
-            <li><strong>Longitudes Independientes por Pista (Cero Cortes):</strong> Reloj continuo sin reinicios
-              prematuros a mitad de ciclo; cada pista recorre libremente su cantidad exacta de páginas o polirritmia sin
-              duplicar ni cortar patrones de otras pistas, las pistas vacías se ignoran en la escena maestra y las
-              transiciones de Escena / Song Mode se alinean limpiamente al paso 1.
+            <li><strong>Adiós al Límite Fijo por Pad:</strong> Los pads ahora comparten un <strong>Pool Dinámico de
+                <code>7.05 MB</code></strong> con compactación automática, permitiéndote grabar o cargar samples largos
+              (hasta ~80 s en Hi-Fi, ~160 s en Lo-Fi/12-bit o más de 600 s en 8-bit) y repartir el espacio libremente
+              entre pads y bancos.
             </li>
-            <li><strong>Micro-Timing / Nudge Independiente por Pad y Nota:</strong> Ajuste de desplazamiento rítmico por
-              pad y paso con corrección de doble disparo fantasma en <code>Live Rec</code>.
-            </li>
-            <li><strong>Acordes y Strum Secuenciables por Paso:</strong> Secuenciación completa de acordes con paridad en
-              LEDs/UI y rasgueo (<code>Strum</code>) configurable por paso y guardado por proyecto <code>.JAM</code>
-              (<code>10–200 ms</code>, modos <code>DOWN / UP / ALT</code> en Sintetizadores y pistas MIDI), además de
-              recorte inteligente en <code>Live Rec</code> para registrar solo las notas que realmente sonaron al soltar
-              temprano.
-            </li>
-            <li><strong>Estabilidad de Edición y Punch-In FX:</strong> Corrección de etiqueta en <code>Step Rec → Edit
-                Page</code> para pistas de Sampler y liberación limpia de <code>Pads Punch-In FX</code> al cambiar de
-              contexto o soltar SHIFT.
+            <li><strong>Barra de Memoria por Banco en Vivo:</strong> Muestra en colores distintos el espacio ocupado por
+              cada banco (<code>BK:A..P</code>) y actualiza en tiempo real el progreso y los segundos disponibles al
+              grabar.
             </li>
           </ul>
         </div>
 
         <div class="changelog-section" style="margin-top: 18px;">
-          <h3>🎛️ Efectos Globales y Sensores en Modo Player y Monitoreo</h3>
+          <h3>🗂️ 16 Bancos de Sampler (<code>BK:A..P</code>)</h3>
           <ul>
-            <li><strong>Audio MicroSD con Cadena Completa de FX (<code>DJ / FX</code>):</strong> Al desactivar
-              <code>HI-FI DIRECT</code> en el reproductor SD, la reproducción entra a toda la cadena de efectos globales
-              manteniendo limpia la preescucha del navegador de archivos (post-FX) e intacto el audio <em>bit-exact</em>
-              en <code>HI-FI DIRECT</code>.
+            <li><strong>Hasta 256 Pads en Memoria:</strong> 16 bancos independientes seleccionables por pista, cada uno
+              con sus propios samples y marcadores <code>START</code>/<code>END</code>.
             </li>
-            <li><strong>Sensores Habilitados en Modo Player (<code>DJ / FX</code>):</strong> Láser, Giroscopio,
-              Touchstrip, <code>Enc 3</code> y Joystick activos directamente sobre el reproductor (<code>Joystick Y</code>
-              libre para FX mientras <code>Joystick X</code> conserva el scrub en SD; ambos ejes libres en
-              <code>LINE IN</code>) sin bloqueo por la matriz de modulación del sinte.
-            </li>
-            <li><strong><code>HP FILTER</code> y <code>TAPE STOP</code> Universales:</strong> Nuevo filtro pasa-altos
-              global independiente (barrido musical <code>40 Hz – 3 kHz</code>) y motor <code>TAPE STOP</code> sobre el
-              búfer maestro para frenar toda la mezcla en vivo (SD, <code>LINE IN</code>, USB, micrófono, sintes y
-              sampler).
-            </li>
-            <li><strong>Modo <code>DJ / FX</code> en <code>LINE IN</code> del Player:</strong> Pulsa
-              <code>Clic Enc 3</code> (o <code>SHIFT + COPY</code>) dentro de <code>LINE IN</code> para alternar entre
-              <code>HI-FI DIRECT</code> (24-bit 48/96 kHz puro) y <code>DJ / FX</code> (44.1 kHz con todos los sensores y
-              efectos globales).
+            <li><strong>Guardado Completo y Compatible:</strong> Todos los bancos y sus marcadores se guardan
+              automáticamente dentro del proyecto manteniendo compatibilidad con <code>.JAM</code> anteriores.
             </li>
           </ul>
         </div>
 
         <div class="changelog-section" style="margin-top: 18px;">
-          <h3>💿 Player Hi-Fi, WAV 24/32-bit, Touchstrip y Actualizaciones</h3>
+          <h3>🎹 Sampler Cromático (<code>CHROM</code>)</h3>
           <ul>
-            <li><strong>Bocina Limpia en <code>HI-FI DIRECT</code> 24-bit / 96 kHz:</strong> Resincronización I2S de
-              bocina y limitador musical exclusivo para el altavoz interno en pistas Hi-Res, manteniendo la salida de
-              audífonos completamente <em>bit-exact</em>.
-            </li>
-            <li><strong>Marcadores A-B y Extracción <code>CHOP</code> Reparados:</strong> Reseteo rápido de marcadores con
-              <code>Clic sostenido en Enc 1</code> y extracción <code>CHOP</code> compatible con WAV 8/16/24/32-bit PCM
-              y Float (mono y estéreo) en modo <code>DJ / FX</code>.
-            </li>
-            <li><strong>Soporte Universal WAV 24/32-bit en Sampler:</strong> Carga íntegra de samples y slices
-              <code>.WAV</code> en 24-bit / 32-bit PCM y Float con alineación RIFF segura.
-            </li>
-            <li><strong>Touchstrip, Audio Micrófono, USB DAC y OTA MicroSD:</strong> Autocalibración adaptativa de la
-              Touchstrip a 100 Hz, mejora de sincronización I2S en micrófono interno, fix de enumeración en
-              <code>USB DAC</code> puro y soporte en actualizaciones MicroSD tanto para <code>MINIJAMMER_UPDATE.BIN</code>
-              como para paquetes <code>MINIJAMMERXXL_UPDATE_V*.BIN</code> (con downgrade).
+            <li><strong>Toca Cualquier Sample como Instrumento:</strong> Activa o desactiva el modo cromático
+              manteniendo un pad y pulsando <strong><code>SHIFT</code></strong> (<code>Pad + SHIFT</code>). Modo
+              cromático por variación de pista con soporte para <strong>Escalas</strong>, <strong>Octavas</strong>,
+              <strong>Acordes</strong>, <strong>Strum</strong>, <strong>Arpegiador</strong> y
+              <strong><code>GLIDE MONO</code></strong> (<code>P5 → Shift + Enc 1</code>).
             </li>
           </ul>
         </div>
 
         <div class="changelog-section" style="margin-top: 18px;">
-          <h3>⚡ Optimización Integral de Audio, Entradas Simultáneas y Micrófono</h3>
+          <h3>✂️ Herramientas de RAM y Time-Stretch (<code>COPY + Clic Enc 1</code>)</h3>
           <ul>
-            <li><strong>Motor de Audio Dual-Core Sin Clipping:</strong> Aislamiento del motor DSP en un núcleo dedicado,
-              optimización de caché/IRAM y carga en ráfaga de samples para reproducir mezclas densas multipista
-              (sintes, sampler, <code>SHIFT</code>, Sidechain y Compresor Master en <code>BOTH</code>) junto con todas
-              las fuentes de entrada monitoreadas a la vez sin distorsión ni cortes.
+            <li><strong><code>CROP RAM</code>:</strong> Recorta el sample al rango <code>START..END</code> y devuelve el
+              espacio sobrante al Pool Dinámico al instante.
             </li>
-            <li><strong>Fuentes de Entrada Unificadas y Mezcla Simultánea:</strong> Ahora puedes combinar y monitorear
-              simultáneamente entrada de línea TRS, Audio USB y micrófono integrado. El selector se simplifica a 7
-              fuentes ordenadas y sin redundancias (<code>LINE</code> unifica TRS + USB, <code>MIC</code>,
-              <code>ALL</code>, <code>RESA</code>, <code>R+LINE</code>, <code>R+MIC</code>, <code>R+ALL</code>) con
-              indicadores centrados y completos en la barra superior, sin popups intrusivos de fuente, monitoreo o
-              bocina.
+            <li><strong><code>DOWNSAMPLE</code>:</strong> Reduce la calidad del sample en RAM (<code>22k/16b</code>
+              hasta <code>11k/8b</code>) para ahorrar memoria sin modificar los archivos originales de tu MicroSD.
             </li>
-            <li><strong>Micrófono Integrado Limpio y Grabación de Sesión Reparada:</strong> Corrección definitiva de
-              sincronización en el micrófono integrado para eliminar el silbido metálico y la estática en todo momento, y
-              reparación de la grabadora de sesión Direct-to-SD (contador de tiempo y archivo WAV funcionales).
-            </li>
-          </ul>
-        </div>
-
-        <div class="changelog-section" style="margin-top: 18px;">
-          <h3>🎚️ Efectos, Sampler, Transporte y Radio FM</h3>
-          <ul>
-            <li><strong>Control Proporcional de <code>TAPE STOP</code> en Modo Ribbon:</strong> Al controlar
-              <code>TAPE STOP</code> con Touchstrip, Láser u otro sensor en modo Ribbon, el frenado se sostiene de
-              forma estable según la intensidad aplicada y solo llega a parada completa al alcanzar el 100%, sin afectar
-              el rendimiento.
-            </li>
-            <li><strong>Parámetros de Sound Design del Sampler Activos:</strong> Corrección en la aplicación de filtro
-              (<code>Cutoff</code>, <code>Resonancia</code>), envolvente/decay y demás parámetros de las 4 páginas del
-              Sampler sobre el audio en vivo.
-            </li>
-            <li><strong>Diferenciación Restaurada entre <code>STOP</code> y <code>PANIC STOP</code>:</strong> El
-              <code>STOP</code> simple detiene el secuenciador dejando concluir de forma natural los sonidos y colas
-              activas, mientras el doble clic (<code>PANIC STOP</code>) corta todo el audio al instante.
-            </li>
-            <li><strong>Sintonización Exacta en Radio FM:</strong> Corrección de la calibración de frecuencias para que
-              la estación reproducida coincida con la frecuencia real de tu región tanto en Modo Player como en el atajo
-              de Sampler.
-            </li>
-          </ul>
-        </div>
-
-        <div class="changelog-section" style="margin-top: 18px;">
-          <h3>🌐 Idioma Japonés y Mejoras de Interfaz y Navegación</h3>
-          <ul>
-            <li><strong>Nuevo Idioma Japonés y Etiqueta <code>Secuenciador</code>:</strong> Incorporación del idioma
-              <strong>Japonés</strong> seleccionable desde el Menú de Sistema (junto a Español e Inglés) y renombrado de
-              <code>Step Rec</code> a <code>Secuenciador</code> / <code>Sequencer</code>.
-            </li>
-            <li><strong>Tarjetas del Sintetizador con Veladura de Color (<code>SHIFT</code>):</strong> Al mantener
-              <code>SHIFT</code> para ajustar los parámetros secundarios (2 y 4), cada tarjeta muestra una veladura
-              translúcida de su propio color (sin borde resaltado), uniforme con el Modo Armonía.
-            </li>
-            <li><strong>Gestión Fluida de Jams, Carpetas Amplias y Menú Completo:</strong> Las ventanas de confirmación al
-              borrar o cargar Jams se abren sobre el propio menú (al eliminar un Jam permaneces en la lista; al cargar
-              uno se cierra hacia el nuevo Jam), el navegador de archivos admite carpetas con más de 100 sonidos, y las
-              pestañas <code>SENSORES</code>, <code>MASTER</code> y <code>UI</code> aprovechan todo el alto útil de la
-              pantalla.
+            <li><strong><code>STRETCH</code>:</strong> Time-Stretch WSOLA offline sobre el rango
+              <code>START..END</code> manteniendo el tono original, sincronizado al BPM (<code>1/2 BAR</code>,
+              <code>1 BAR</code>, <code>2 BAR</code>) o por porcentaje (<code>50%..200%</code>).
             </li>
           </ul>
         </div>
@@ -2962,9 +2880,73 @@
       </div>
       <div class="modal-body">
 
-        <!-- Versión 2.2 -->
+        <!-- Versión 2.3 -->
         <details class="faq-item" open
           style="border-color: rgba(0, 229, 255, 0.35); background: rgba(0, 229, 255, 0.03);">
+          <summary style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+            <span><strong style="color: var(--cyan);">v2.3</strong> — Pool Dinámico de Memoria, 16 Bancos de Sampler,
+              Sampler Cromático &amp; Herramientas de RAM / Time-Stretch</span>
+            <span
+              style="font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">21/12/2026</span>
+          </summary>
+          <div class="changelog-section" style="margin-top: 14px;">
+            <h3>🧠 Pool Dinámico de Memoria Unificado</h3>
+            <ul>
+              <li><strong>Adiós al Límite Fijo por Pad:</strong> Los pads ahora comparten un <strong>Pool Dinámico de
+                  <code>7.05 MB</code></strong> con compactación automática, permitiéndote grabar o cargar samples
+                largos (hasta ~80 s en Hi-Fi, ~160 s en Lo-Fi/12-bit o más de 600 s en 8-bit) y repartir el espacio
+                libremente entre pads y bancos.
+              </li>
+              <li><strong>Barra de Memoria por Banco en Vivo:</strong> Muestra en colores distintos el espacio ocupado
+                por cada banco (<code>BK:A..P</code>) y actualiza en tiempo real el progreso y los segundos disponibles
+                al grabar.
+              </li>
+            </ul>
+          </div>
+
+          <div class="changelog-section" style="margin-top: 18px;">
+            <h3>🗂️ 16 Bancos de Sampler (<code>BK:A..P</code>)</h3>
+            <ul>
+              <li><strong>Hasta 256 Pads en Memoria:</strong> 16 bancos independientes seleccionables por pista, cada uno
+                con sus propios samples y marcadores <code>START</code>/<code>END</code>.
+              </li>
+              <li><strong>Guardado Completo y Compatible:</strong> Todos los bancos y sus marcadores se guardan
+                automáticamente dentro del proyecto manteniendo compatibilidad con <code>.JAM</code> anteriores.
+              </li>
+            </ul>
+          </div>
+
+          <div class="changelog-section" style="margin-top: 18px;">
+            <h3>🎹 Sampler Cromático (<code>CHROM</code>)</h3>
+            <ul>
+              <li><strong>Toca Cualquier Sample como Instrumento:</strong> Activa o desactiva el modo cromático
+                manteniendo un pad y pulsando <strong><code>SHIFT</code></strong> (<code>Pad + SHIFT</code>). Modo
+                cromático por variación de pista con soporte para <strong>Escalas</strong>, <strong>Octavas</strong>,
+                <strong>Acordes</strong>, <strong>Strum</strong>, <strong>Arpegiador</strong> y
+                <strong><code>GLIDE MONO</code></strong> (<code>P5 → Shift + Enc 1</code>).
+              </li>
+            </ul>
+          </div>
+
+          <div class="changelog-section" style="margin-top: 18px;">
+            <h3>✂️ Herramientas de RAM y Time-Stretch (<code>COPY + Clic Enc 1</code>)</h3>
+            <ul>
+              <li><strong><code>CROP RAM</code>:</strong> Recorta el sample al rango <code>START..END</code> y devuelve
+                el espacio sobrante al Pool Dinámico al instante.
+              </li>
+              <li><strong><code>DOWNSAMPLE</code>:</strong> Reduce la calidad del sample en RAM (<code>22k/16b</code>
+                hasta <code>11k/8b</code>) para ahorrar memoria sin modificar los archivos originales de tu MicroSD.
+              </li>
+              <li><strong><code>STRETCH</code>:</strong> Time-Stretch WSOLA offline sobre el rango
+                <code>START..END</code> manteniendo el tono original, sincronizado al BPM (<code>1/2 BAR</code>,
+                <code>1 BAR</code>, <code>2 BAR</code>) o por porcentaje (<code>50%..200%</code>).
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Versión 2.2 -->
+        <details class="faq-item">
           <summary style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
             <span><strong style="color: var(--cyan);">v2.2</strong> — Secuenciador Independiente, FX en Player, Entradas
               Unificadas, Idioma Japonés &amp; Optimización DSP Dual-Core</span>
