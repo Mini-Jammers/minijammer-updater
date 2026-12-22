@@ -7,7 +7,7 @@
     {
       "chipFamily": "ESP32-S3",
       "parts": [
-        { "path": "firmware_maestro.bin?v=2.3-20261221", "offset": 0 }
+        { "path": "firmware_maestro.bin?v=2.3-20261222", "offset": 0 }
       ]
     }
   ]

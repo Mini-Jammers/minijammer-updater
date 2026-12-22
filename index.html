@@ -114,7 +114,7 @@
               </div>
               <span
                 style="font-size: 0.7rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">Actualizado:
-                21/12/2026</span>
+                22/12/2026</span>
               <button class="changelog-btn glow-cyan-dim" data-changelog="modal-maestro">
                 📋 Novedades
               </button>
@@ -173,7 +173,7 @@
           </div>
 
           <div class="action-area" style="margin-top: 20px; text-align: center;">
-            <a href="MINIJAMMER_UPDATE.BIN?v=2.3-20261221" download="MINIJAMMER_UPDATE.BIN" class="btn btn-primary glow-cyan"
+            <a href="MINIJAMMER_UPDATE.BIN?v=2.3-20261222" download="MINIJAMMER_UPDATE.BIN" class="btn btn-primary glow-cyan"
               style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; font-size: 1rem; border-radius: 8px;">
               <span class="btn-icon" style="font-size: 1.3rem;">⬇️</span>
               <span class="btn-text">Descargar MINIJAMMER_UPDATE.BIN (2.77 MB)</span>
@@ -227,7 +227,7 @@
           </div>
 
           <div class="action-area" style="margin-top: 20px;">
-            <esp-web-install-button manifest="manifest_maestro.json?v=2.3-20261221">
+            <esp-web-install-button manifest="manifest_maestro.json?v=2.3-20261222">
               <button slot="activate" class="btn btn-primary glow-cyan">
                 <span class="btn-icon">⚡</span>
                 <span class="btn-text">Instalar Firmware</span>
@@ -297,7 +297,7 @@
               </div>
               <span
                 style="font-size: 0.7rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">Actualizado:
-                21/12/2026</span>
+                22/12/2026</span>
               <button class="changelog-btn glow-cyan-dim" data-changelog="modal-maestro">
                 📋 Novedades
               </button>
@@ -333,7 +333,7 @@
           </div>
 
           <div class="action-area">
-            <esp-web-install-button manifest="manifest_maestro.json?v=2.3-20261221">
+            <esp-web-install-button manifest="manifest_maestro.json?v=2.3-20261222">
               <button slot="activate" class="btn btn-primary glow-cyan">
                 <span class="btn-icon">⚡</span>
                 <span class="btn-text">Instalar Firmware Maestro</span>
@@ -2846,6 +2846,22 @@
             </li>
           </ul>
         </div>
+
+        <div class="changelog-section" style="margin-top: 18px;">
+          <h3>🔪 Modo Chop: Auto-Chop y Lazy Chop (<code>COPY + Clic Enc 2</code>)</h3>
+          <ul>
+            <li><strong>Auto-Chop (<code>GRID</code> / <code>TRANS</code>):</strong> Divide el rango
+              <code>START..END</code> en <code>2 / 4 / 8 / 16</code> cortes iguales o por detección de transientes
+              (sensibilidad <code>1..10</code>) con ajuste automático <em>Zero-Crossing</em>, preescucha en vivo y
+              <strong><code>0 bytes</code> extra</strong> de memoria RAM (Zero-Copy).
+            </li>
+            <li><strong><code>LAZY CHOP</code> en Vivo:</strong> Pulsa los pads al ritmo mientras suena la frase (o
+              arranca automáticamente con el primer pad) para asignar cada corte al pad exacto presionado en cualquier
+              orden, con <em>Undo</em> (<code>Enc 2</code>), banco destino libre por defecto (<code>BK:A..P</code>) y
+              Choke Group configurable (<code>OFF / G1..G4</code>).
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -2885,9 +2901,9 @@
           style="border-color: rgba(0, 229, 255, 0.35); background: rgba(0, 229, 255, 0.03);">
           <summary style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
             <span><strong style="color: var(--cyan);">v2.3</strong> — Pool Dinámico de Memoria, 16 Bancos de Sampler,
-              Sampler Cromático &amp; Herramientas de RAM / Time-Stretch</span>
+              Sampler Cromático, Herramientas de RAM / Time-Stretch &amp; Modo Chop (Auto-Chop / Lazy Chop)</span>
             <span
-              style="font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">21/12/2026</span>
+              style="font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">22/12/2026</span>
           </summary>
           <div class="changelog-section" style="margin-top: 14px;">
             <h3>🧠 Pool Dinámico de Memoria Unificado</h3>
@@ -2940,6 +2956,22 @@
               <li><strong><code>STRETCH</code>:</strong> Time-Stretch WSOLA offline sobre el rango
                 <code>START..END</code> manteniendo el tono original, sincronizado al BPM (<code>1/2 BAR</code>,
                 <code>1 BAR</code>, <code>2 BAR</code>) o por porcentaje (<code>50%..200%</code>).
+              </li>
+            </ul>
+          </div>
+
+          <div class="changelog-section" style="margin-top: 18px;">
+            <h3>🔪 Modo Chop: Auto-Chop y Lazy Chop (<code>COPY + Clic Enc 2</code>)</h3>
+            <ul>
+              <li><strong>Auto-Chop (<code>GRID</code> / <code>TRANS</code>):</strong> Divide el rango
+                <code>START..END</code> en <code>2 / 4 / 8 / 16</code> cortes iguales o por detección de transientes
+                (sensibilidad <code>1..10</code>) con ajuste automático <em>Zero-Crossing</em>, preescucha en vivo y
+                <strong><code>0 bytes</code> extra</strong> de memoria RAM (Zero-Copy).
+              </li>
+              <li><strong><code>LAZY CHOP</code> en Vivo:</strong> Pulsa los pads al ritmo mientras suena la frase (o
+                arranca automáticamente con el primer pad) para asignar cada corte al pad exacto presionado en cualquier
+                orden, con <em>Undo</em> (<code>Enc 2</code>), banco destino libre por defecto (<code>BK:A..P</code>) y
+                Choke Group configurable (<code>OFF / G1..G4</code>).
               </li>
             </ul>
           </div>
